@@ -1,0 +1,87 @@
+<p>produc-new-form works!</p>
+
+<form action="">
+  <h1>Register Product</h1>
+  <div class="field">
+    <label for="product-name" class="label">Product Name</label>
+    <input
+      type="text"
+      class="input-product-name"
+      id="product-name"
+      placeholder="Ej: Pasta al ajillo"
+      name="name"
+    />
+  </div>
+  <div class="field">
+    <label for="product-description" class="label">Description</label>
+    <textarea
+      class="input-product-description"
+      id="product-description"
+      placeholder="Escriba una breve descripcion del plato"
+      name="description"
+    ></textarea>
+  </div>
+  <div class="field">
+    <label for="product-category" class="label">Category</label>
+    <select name="category" id="product-category" class="input-product-category">
+      <option value="">Seleccione...</option>
+      <!-- TODO: Populate options dynamically from backend -->
+      <option value="breakfast">Breakfast</option>
+      <option value="lunch">Lunch</option>
+      <option value="dinner">Dinner</option>
+      <option value="dessert">Dessert</option>
+    </select>
+  </div>
+  <div class="field">
+    <label for="product-type" class="label">Type</label>
+    <select name="type" id="product-type" class="input-product-type">
+      <option value="">Seleccione...</option>
+      <!-- TODO: Populate options dynamically from backend -->
+      <option value="dish">Dish</option>
+      <option value="ingredient">Ingredient</option>
+      <option value="addon">Addon</option>
+    </select>
+  </div>
+  <div class="field">
+    <label for="price-product" class="label">Price</label>
+    <input
+      type="number"
+      class="input-product-price"
+      id="price-product"
+      placeholder="Ej: $10.00"
+      name="price"
+      />
+  </div>
+  <div class="field">
+    <label for="product-image" class="label">Image</label>
+    <input
+      type="text"
+      class="input-product-image"
+      id="product-image"
+      name="image_url"
+      placeholder="Ej: https://www.example.com/image.jpg"
+    />
+  </div>
+  <div class="field">
+    <label for="product-status" class="label">Status</label>
+    <input
+      type="radio"
+      class="input-product-status input-product-status--active"
+      id="product-status-active"
+      name="status"
+    />
+    <label for="product-status-active" class="product-state-active">Active</label>
+    <input
+      type="radio"
+      class="input-product-status input-product-status--notactive"
+      id="product-status-notactive"
+      name="status"
+    />
+    <label for="product-status-notactive" class="product-state-active">Not Active</label>
+  </div>
+  <div class="field">
+    <button type="submit">Register Product</button>
+    <button type="reset">Reset Form</button>
+  </div>
+</form>
+
