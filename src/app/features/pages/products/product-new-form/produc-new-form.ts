@@ -13,8 +13,7 @@ export class ProducNewForm {
 
 }
 
-constructor (private HttpCategory: HttpCategory){
-  this.formData = new FormGroup({
-    name: new FormControl(''),
-  })
-}
+// constructor (private HttpCategory: HttpCategory){
+//   this.formData = new FormGroup({
+//     name: new FormControl(''),
+//   })
