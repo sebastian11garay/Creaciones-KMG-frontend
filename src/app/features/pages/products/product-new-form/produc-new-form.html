@@ -1,6 +1,10 @@
 <p>produc-new-form works!</p>
 
-<form action="">
+<form action=""
+class = "form"
+[formGroup]="formData"
+(ngSubmit)="onSubmit ()"
+>
   <h1>Register Product</h1>
   <div class="field">
     <label for="product-name" class="label">Product Name</label>
@@ -11,6 +15,38 @@
       placeholder="Ej: Pasta al ajillo"
       name="name"
     />
+
+    <div class="error">
+<!--VERIFICAR EL ESTADO GENERAL DEL CAMPO 'NAME'-->
+    @if (this.formData.get('name')?.invalid && (this.formData.get('name')?.
+    dirty || this.formData.get('name')?.touched)){
+      
+<!---VERIFICAR LAS VALIDACIONES DEFINIDAS PARA EL CAMPO 'NAME'-->
+      @if (this.formData.get('name')?.errors?.['required']) {
+        <small>El nombre del producto es obligatorio</small>
+      }
+      @if (this.formData.get('name')?.errors?.['required']) {
+        <small>El nombre del producto debe tener 3 caracteres minimo</small>
+      }
+
+      @if (this.formData.get('email')?.errors?.['required']) {
+        <small>Ingrese un correo valido</small>
+      }
+
+      @if (this.formData.get('email')?.errors?.['email']) {
+        <small>Correo no valido</small>
+      }
+
+      @if (this.formData.get('password')?.errors?.['required']) {
+        <small>Ingrese su contraseña</small>
+      }
+
+      @if (this.formData.get('password')?.errors?.['password']) {
+        <small>Contraseña incorrecta</small>
+      }
+    }
+    </div>
+
   </div>
   <div class="field">
     <label for="product-description" class="label">Description</label>
@@ -26,10 +62,15 @@
     <select name="category" id="product-category" class="input-product-category">
       <option value="">Seleccione...</option>
       <!-- TODO: Populate options dynamically from backend -->
-      <option value="breakfast">Breakfast</option>
+       @for (category of categories; track $index){
+        <option [value] = "category.id">{{
+          category.name}}</option>
+       } 
+
+      <!-- <option value="breakfast">Breakfast</option>
       <option value="lunch">Lunch</option>
       <option value="dinner">Dinner</option>
-      <option value="dessert">Dessert</option>
+      <option value="dessert">Dessert</option> -->
     </select>
   </div>
   <div class="field">
@@ -80,8 +121,8 @@
     <label for="product-status-notactive" class="product-state-active">Not Active</label>
   </div>
   <div class="field">
-    <button type="submit">Register Product</button>
-    <button type="reset">Reset Form</button>
+    <button type="submit" [disabled]= "this.formData.invalid">Register Product</button>
+    <button (click)="onReset()">Reset Form</button>
   </div>
 </form>
 

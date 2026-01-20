@@ -19,6 +19,11 @@ form {
     height: 4rem;
   }
 
+  .error{
+    color: red;
+    font-size: 0.8rem;
+    height: 1rem;
+  }
   &.form .field.field--buttons {
     display: flex;
     flex-direction: row;

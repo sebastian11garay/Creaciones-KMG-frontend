@@ -7,7 +7,7 @@ import { HttpClient } from '@angular/common/http';
 export class HttpCategory {
   constructor( private http: HttpClient){}
   
-  getAllCategorues(){
+  getAllCategories(){
   return this.http.get('http://localhost:3000/api/v1/categories');
   }
 }

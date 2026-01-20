@@ -6,6 +6,7 @@ import { inject, Injectable } from '@angular/core';
 })
 export class HttpProduct {
   private http = inject(HttpClient);
+
   // constructor( private http: HttpClient){}
   
 }

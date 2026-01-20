@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { email, form } from '@angular/forms/signals';
+import { HttpUsers } from '../../../../core/services/http-users';
 
 @Component({
   selector: 'app-user-new-form',
@@ -11,7 +12,7 @@ import { email, form } from '@angular/forms/signals';
 export class UserNewForm {
   formData! : FormGroup;
 
-  constructor() {
+  constructor(private fulanito: HttpUsers) {
     this.formData = new FormGroup ({
       name: new FormControl(''),
       username: new FormControl(''),
@@ -19,6 +20,23 @@ export class UserNewForm {
       password: new FormControl(''),
       role: new FormControl('registered'),
       isActive: new FormControl('')
+    });
+  }
+
+  onSubmit(){
+    console.log(this.formData.value);
+    this.fulanito.createUser(this.formData.value). subscribe({
+      next: (data) => {
+      console.log(data);
+      },
+
+      error: () => {
+        console.error();
+      },
+
+      complete: () => {
+        console.log('Limpie los campos del formulario');
+      }
     });
   }
 }
