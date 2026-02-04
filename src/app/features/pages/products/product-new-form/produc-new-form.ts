@@ -47,21 +47,19 @@ export class ProducNewForm {
 
     this.httpProduct.createProduct(this.formData.value).subscribe({
       next:(data : any) =>{
-        console.log('crea producto exitosamente');
+        console.log('crea producto exitosamente',data);
     },
-
       error: (err : any)=>{
       console.error('error',err);
   },
-
       complete: () =>{
       console.log('accion completada');
       this.formData.reset();
       }
     });
-    
      }else{
       console.error('formulario no valido');
+      this
     }
   };
 

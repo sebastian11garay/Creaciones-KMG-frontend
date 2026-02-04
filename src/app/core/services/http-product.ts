@@ -8,8 +8,8 @@ export class HttpProduct {
   constructor(private http: HttpClient) {}
   // private http = inject(HttpClient);
 
-  createProduct(){
-    return this.http.get('http://localhost:3000/api/v1/product');
+  createProduct(newProduct: any){
+    return this.http.post('http://localhost:3000/api/v1/product',newProduct);
   }
 
   // constructor( private http: HttpClient){}
