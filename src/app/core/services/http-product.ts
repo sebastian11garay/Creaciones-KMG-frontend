@@ -5,7 +5,12 @@ import { inject, Injectable } from '@angular/core';
   providedIn: 'root',
 })
 export class HttpProduct {
-  private http = inject(HttpClient);
+  constructor(private http: HttpClient) {}
+  // private http = inject(HttpClient);
+
+  createProduct(){
+    return this.http.get('http://localhost:3000/api/v1/product');
+  }
 
   // constructor( private http: HttpClient){}
   

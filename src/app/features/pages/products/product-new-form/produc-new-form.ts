@@ -1,22 +1,25 @@
 import { HttpClient } from '@angular/common/http';
-import { Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { HttpCategory } from '../../../../core/services/http-category';
-import { JsonPipe, LowerCasePipe } from '@angular/common';
+import { AsyncPipe, JsonPipe, LowerCasePipe } from '@angular/common';
 import { HttpProduct } from '../../../../core/services/http-product';
+import { map, Observable } from 'rxjs';
 
 
 @Component({
   selector: 'app-produc-new-form',
-  imports: [ReactiveFormsModule,LowerCasePipe,JsonPipe],
+  imports: [ReactiveFormsModule],
   templateUrl: './produc-new-form.html',
   styleUrl: './produc-new-form.css',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ProducNewForm {
-  edad: number =0;
-  categories: any[] = [];
+  categories!: Observable <any[]> ;
   types: string[] = ['Dish', 'Ingredient', 'Addon'];
-
+  
+   
+                                                                                          
   //ATRIBUTO PARA ALMACENAR LOS DATOS DEL FORMULARIO
   public formData!: FormGroup;
   
@@ -27,7 +30,7 @@ export class ProducNewForm {
     //DEFINIDO EL FORMULARIO
     this.formData = new FormGroup({
       name: new FormControl ('', [Validators.required, Validators.minLength(3)] ),
-      description: new FormControl(''),
+      description: new FormControl([Validators.required, Validators.minLength(10)]),
       category: new FormControl('', [Validators.required]),
       type: new FormControl('dish', [Validators.required]),
       price: new FormControl(0, [Validators.required,Validators.min(0)] ),
@@ -42,7 +45,7 @@ export class ProducNewForm {
     if(this.formData.valid){
       console.log('envia estos datos al servicio',this.formData.value);
 
-    this.httpProduct.createProduct(this.formData. value).subscribe({
+    this.httpProduct.createProduct(this.formData.value).subscribe({
       next:(data : any) =>{
         console.log('crea producto exitosamente');
     },
@@ -51,7 +54,7 @@ export class ProducNewForm {
       console.error('error',err);
   },
 
-      comolete: () =>{
+      complete: () =>{
       console.log('accion completada');
       this.formData.reset();
       }
@@ -71,21 +74,16 @@ onReset(){
       price: 0,
       image_url: '', 
       stock: 0,
-      status: ""
+      status: "activate",
 });
 }
 
 
 ngOnInit (): void{
-  this.httpCategory.getAllCategories().subscribe({
-    next:(data: any) =>{
-      console.log(data.getAllCategories);
-      this.categories = data.categories;
-    },
-    error:(err: any) =>{
-      console.error('Error al obtener categorias',err);
-    }
-  });
+ this.categories =  this.httpCategory.getAllCategories().pipe(
+  map((data) => data.categories)
+ )
+  console.log('ngOnit', this.categories)
 }
 
 ngOnChanges(): void{

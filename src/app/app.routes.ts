@@ -11,7 +11,7 @@ import { UserNewForm } from './features/pages/users/user-new-form/user-new-form'
 import { UserEditForm } from './features/pages/users/user-edit-form/user-edit-form';
 
 export const routes: Routes = [
-    {path: '' , component:Home},
+    {path: 'home' , component:Home},
     {path: 'login', component:Login},
     {path:'register', component:Register},
     {path:'4041', component:Error},
