@@ -12,7 +12,7 @@ export class HttpAuth {
 
   }
   login(credentials: {email:string; password:string}){
-        return this.http.post('http://localhost:3000/auth/login', credentials);
+        return this.http.post('http://localhost:3000/api/auth/login', credentials);
 
   }
 }

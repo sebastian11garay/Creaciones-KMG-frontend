@@ -1,6 +1,5 @@
 import { Component } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { email } from '@angular/forms/signals';
 import { HttpAuth } from '../../../core/services/http-auth';
 
 @Component({
@@ -15,7 +14,7 @@ formData!: FormGroup;
 constructor(private httpAuth: HttpAuth){
   this.formData = new FormGroup({
     email: new FormControl('',[Validators.required, Validators.email]),
-    password: new FormControl('',[Validators.required, Validators.minLength(8)])
+    password: new FormControl('',[Validators.required, Validators.minLength(6)])
 
   });
 }
@@ -28,9 +27,9 @@ onSubmit (){
       next: (data) => {
         console.log('Login successful',data)
       },
-      error:(error) => {
-        console.error('There was an error during the login',error)
-      },
+      // error:(error) => {
+      //   console.error('There was an error during the login',error)
+      // },
       complete:() =>{
         console.log('')}
     })
