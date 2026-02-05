@@ -1,52 +1,79 @@
 <div class="Register">
-    <h1>Register Form</h1>
+  <h1>Register Form</h1>
 
-    <form action="pagLogin"
-        (ngSubmit)="onSubmit()"
-        [formGroup]="formData">
+  <form action="pagLogin" (ngSubmit)="onSubmit()" [formGroup]="formData">
+    <div class="field">
+      <label for="name">Name</label>
+      <input type="text" id="name" formControlName="name" />
+      <div class="error">
+        @if (
+          formData.get('name')?.invalid &&
+          (formData.get('name')?.dirty || formData.get('name')?.touched)
+        ) {
+          @if (formData.get('name')?.errors?.['required']) {
+            <small>El apodo del usuario es requerido</small>
+          }
+        }
+      </div>
+    </div>
 
-        <div class="field">
-            <label for="userName"></label>
-            <input type="text" id="username" name="username">
-            <div class="error">
-                @if (formData.get('userName')?.invalid && (formData.get('userName')?.dirty || formData.get('userName')?.touched)) {
-                    @if (formData.get('userName')?.errors?.['required']) {
-                        <small>El apodo del usuario es requerido</small>
-                    }
+    <div class="field">
+      <label for="username">Username</label>
+      <input type="text" id="username" formControlName="username" />
+      <div class="error">
+        @if (
+          formData.get('username')?.invalid &&
+          (formData.get('username')?.dirty || formData.get('username')?.touched)
+        ) {
+          @if (formData.get('username')?.errors?.['required']) {
+            <small>El apodo del usuario es requerido</small>
+          }
+        }
+      </div>
+    </div>
 
-                }
-            </div>
-        </div>
+    <div>
+      <label for="email">Email</label>
+      <input type="" name="email" id="email" formControlName="email" />
+      <div class="error">
+        @if (
+          formData.get('emali')?.invalid &&
+          (formData.get('emali')?.dirty || formData.get('emali')?.touched)
+        ) {
+          @if (formData.get('email')?.errors?.['required']) {
+            <small>El email es requerido</small>small>
+          }
+            @if (formData.get('email')?.errors?.['email']) {
+            <small>Formato de correo invalido</small>small>
+          }
+        }
+      </div>
+    </div>
 
-        <div>
-            <label for="email">Email</label>
-            <input type="" name="email" id="email" name="email">
-            <div class="error">
-                @if (formData.get('emali')?.invalid && (formData.get('emali')?.dirty || formData.get('emali')?.touched)) {
-                    @if (formData.get('email')?.errors?.['required']) {
-                     <small>El email es requerido</small>small>
-                }    
-                }
-            </div>
-        </div>
+    <div class="field">
+      <label for="password"> Password</label>
+      <input type="password" id="password" formControlName="password" />
+      <div class="error">
+        @if (
+          formData.get('password')?.invalid &&
+          (formData.get('password')?.dirty || formData.get('password')?.touched)
+        ) {
+          @if (formData.get('password')?.errors?.['required']) {
+            <small>El password es requerido</small>
+          }
+            @if (formData.get('password')?.errors?.['minlength']) {
+            <small>El password debe tener mas de 6 caracteres</small>
+          }
+        @if (formData.get('password')?.errors?.['maxlength']) {
+            <small>El password debe tener maximo 8 caracteres</small>
+          }
+        }
+      </div>
+    </div>
 
-        <div class="field">
-            <label for="password"> Password</label>
-            <input type="password" id="password" name="password">
-            <div class="error">
-                @if (formData.get('password')?.invalid && (formData.get('password')?.dirty || formData.get('password')?.touched)) {
-
-                    @if (formData.get('password')?.errors?.['required']) {
-                        <small>El password es requerido</small>
-                }    
-                }
-            </div>
-        </div>
-
-        <div class="field buttons">
-            <button type="submit" [disabled]="formData.invalid">Register</button>
-            <button (click)="onReset()" type="button" class="button-secundary">Cancel</button>
-        </div>
-
-    </form>
+    <div class="field buttons">
+      <button type="submit" [disabled]="formData.invalid">Register</button>
+      <button (click)="onReset()" type="button" class="button-secundary">Cancel</button>
+    </div>
+  </form>
 </div>

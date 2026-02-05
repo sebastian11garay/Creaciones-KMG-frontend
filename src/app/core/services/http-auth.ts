@@ -6,9 +6,13 @@ import { Injectable } from '@angular/core';
 })
 export class HttpAuth {
   constructor(private http: HttpClient){}
-  register(credentials:{username: string, email:string, password:string}){
-    return this.http.post('http://localhost:3000/api/register', credentials);
+
+  register(credentials:{username: string, email:string, password:string, name:string}){
+    return this.http.post('http://localhost:3000/api/auth/register', credentials);
 
   }
-  
+  login(credentials: {email:string; password:string}){
+        return this.http.post('http://localhost:3000/auth/login', credentials);
+
+  }
 }
