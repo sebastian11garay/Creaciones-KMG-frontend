@@ -61,23 +61,24 @@ class = "form"
     <label for="product-category" class="label">Category</label>
     <select name="category" id="product-category" class="input-product-category">
       <option value="">Seleccione...</option>
-      <!-- TODO: Populate options dynamically from backend -->
-    <!-- @for (category of (categories | async); track $index){
+      <TODO: Populate options dynamically from backend -->
+       @for (category of (categories); track $index){
         <option [value] = "category.id">{{
           category.name}}</option>
-       } -->  
-
-      <!-- <option value="breakfast">Breakfast</option>
+       } 
+ 
+      <option value="breakfast">Breakfast</option>
       <option value="lunch">Lunch</option>
       <option value="dinner">Dinner</option>
-      <option value="dessert">Dessert</option> -->
+      <option value="dessert">Dessert</option> 
+
     </select>
   </div>
   <div class="field">
     <label for="product-type" class="label">Type</label>
     <select name="type" id="product-type" class="input-product-type">
       <option value="">Seleccione...</option>
-      <!-- TODO: Populate options dynamically from backend -->
+      TODO: Populate options dynamically from backend 
       <option value="dish">Dish</option>
       <option value="ingredient">Ingredient</option>
       <option value="addon">Addon</option>

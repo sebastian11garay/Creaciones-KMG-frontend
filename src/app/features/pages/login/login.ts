@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { HttpAuth } from '../../../core/services/http-auth';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-login',
@@ -9,34 +10,48 @@ import { HttpAuth } from '../../../core/services/http-auth';
   styleUrl: './login.css',
 })
 export class Login {
-formData!: FormGroup;
+  formData!: FormGroup;
 
-constructor(private httpAuth: HttpAuth){
-  this.formData = new FormGroup({
-    email: new FormControl('',[Validators.required, Validators.email]),
-    password: new FormControl('',[Validators.required, Validators.minLength(6)])
+  constructor(
+    private httpAuth: HttpAuth,
+    private router: Router
 
-  });
-}
+  ) {
+    this.formData = new FormGroup({
+      email: new FormControl('', [Validators.required, Validators.email]),
+      password: new FormControl('', [Validators.required, Validators.minLength(6)])
 
-onSubmit (){
-  if (this.formData.valid){
-    console.log(this.formData.value);
-
-    this.httpAuth.login(this.formData.value).subscribe({
-      next: (data) => {
-        console.log('Login successful',data)
-      },
-      // error:(error) => {
-      //   console.error('There was an error during the login',error)
-      // },
-      complete:() =>{
-        console.log('')}
-    })
-  
-    this.formData.reset();
-  }else{
-    console.log("Form is invalid");
+    });
   }
-}}
+
+  onSubmit() {
+    if (this.formData.valid) {
+      console.log(this.formData.value);
+
+      this.httpAuth.login(this.formData.value).subscribe({
+        next: data => {
+          console.log('Login successful', data);
+        },
+
+        error: (error) => {
+          console.error('There was an error during the login', error);
+        },
+
+        complete: () => {
+          console.log('Login completed');
+        }
+      })
+
+
+    } else {
+      console.log("Form is invalid");
+      this.formData.markAllAsTouched();
+    }
+  }
+
+  onReset(){
+    this.formData.reset();
+    this.formData.markAllAsTouched();
+  }
+}
 

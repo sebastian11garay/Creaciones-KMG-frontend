@@ -1,18 +1,63 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
+import { User } from '../interfaces/user';
+import { BehaviorSubject, Observable, pipe, tap } from 'rxjs';
+import { ResponseLogin } from '../interfaces/response-login';
+import { Router } from '@angular/router';
 
 @Injectable({
   providedIn: 'root',
 })
 export class HttpAuth {
-  constructor(private http: HttpClient){}
+//1 BehaviatorSubject para manejar los datos del usuario y token (fuente de persistencia de datos)
+private currentUser = new BehaviorSubject<null | Partial<User>>(null);
+private cureentToken = new BehaviorSubject<null | string>(null);
 
-  register(credentials:{username: string, email:string, password:string, name:string}){
-    return this.http.post('http://localhost:3000/api/auth/register', credentials);
+//2  definir el observable para datos actuales
+  public currentUsers= this.currentUser.asObservable();
+  public currentToken= this.cureentToken.asObservable();
+
+  constructor(
+    private http: HttpClient,
+    private router: Router
+  ) {}
+
+  register(credentials: Partial<User>):Observable<Partial<User>> {
+    return this.http.post <Partial<User>>('http://localhost:3000/api/auth/register', credentials);
+  }
+
+  login(credentials: Partial<User>): Observable<ResponseLogin> {
+    return this.http.post<ResponseLogin>('http://localhost:3000/api/auth/login', credentials);
+    pipe(
+      tap( data =>{
+        if(data.token && data.user){
+         this.currentToken.next(data.token);
+         this.currentUser.next(data.user);
+        this.saveLocalStorageData(data.token, data.user);
+        this.router.navigate(['/dashboard']);
+        }
+     })
+    );
 
   }
-  login(credentials: {email:string; password:string}){
-        return this.http.post('http://localhost:3000/api/auth/login', credentials);
 
+  saveLocalStorageData(token: string, userData: any) {
+    localStorage.setItem('token', token);  //TOKEN STORAGE
+    localStorage.setItem('user', JSON.stringify(userData)); //USER DATA STORAGE
+    this.cureentToken.next(token);
+    this.currentUser.next(userData);
   }
+
+  clearLocalStorage(){
+    localStorage.removeItem('token');
+    localStorage.removeItem('user');
+    this.cureentToken.next(null);
+    this.currentUser.next(null);
+  }
+
+  logout() {
+    this.clearLocalStorageData();
+    this.router.navigate(['/login']);
+  }
+
 }
