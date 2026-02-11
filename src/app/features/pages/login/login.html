@@ -1,46 +1,53 @@
 <div class="login">
     <h1>Login</h1>
+<h1>Bienvenido a Creaciones KMG</h1>
     <form action="pagLogin" (ngSubmit)="onSubmit()" [formGroup]="formData">
         <div class="Email">
-            <label for="email">Email:</label>
+            <label for="email">Correo Electronico:</label>
             <input type="email" id="email" formControlName="email" required>
              @if (
-          formData.get('emali')?.invalid &&
-          (formData.get('emali')?.dirty || formData.get('emali')?.touched)
+          formData.get('email')?.invalid &&
+          (formData.get('email')?.dirty || formData.get('email')?.touched)
         ) {
           @if (formData.get('email')?.errors?.['required']) {
-            <small>El email es requerido</small>small>
+            <small>El correo es requerido</small>
           }
             @if (formData.get('email')?.errors?.['email']) {
-            <small>Formato de correo invalido</small>small>
+            <small>Formato de correo invalido</small>
           }
         }
         </div>
 
 
         <div class="Password">
-            <label for="password">Password</label>
+            <label for="password">contraseña</label>
             <input type="password" id="password" formControlName="password">
             @if (
           formData.get('password')?.invalid &&
           (formData.get('password')?.dirty || formData.get('password')?.touched)
         ) {
           @if (formData.get('password')?.errors?.['required']) {
-            <small>El password es requerido</small>
+            <small>La contraseña es requerida</small>
           }
             @if (formData.get('password')?.errors?.['minlength']) {
-            <small>El password debe tener mas de 6 caracteres</small>
+            <small>La contraseña debe tener mas de 6 caracteres</small>
           }
         @if (formData.get('password')?.errors?.['maxlength']) {
-            <small>El password debe tener maximo 8 caracteres</small>
+            <small>La contraseña debe tener maximo 8 caracteres</small>
           }
         }
         </div>
 
         <div class="Login">
-            <button type="submit"> Login</button>
-            <button type="button" class="button-secundary">Cancel</button>
+            <button type="submit" class="button-login"> Acceder</button>
+            <button type="button" class="button-secundary ">Cancelar</button>
+            
+            <div class="register-line">
+                <h2>¿No tienes una cuenta?</h2>
+                <button type="button" class="button-terciary">Registrarse</button>
+            </div>
         </div>
 
     </form>
 </div>
+

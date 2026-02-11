@@ -32,19 +32,19 @@
       </div>
     </div>
 
-    <div>
+    <div class="field">
       <label for="email">Email</label>
-      <input type="" name="email" id="email" formControlName="email" />
+      <input type="email" name="email" id="email" formControlName="email" />
       <div class="error">
         @if (
-          formData.get('emali')?.invalid &&
-          (formData.get('emali')?.dirty || formData.get('emali')?.touched)
+          formData.get('email')?.invalid &&
+          (formData.get('email')?.dirty || formData.get('email')?.touched)
         ) {
           @if (formData.get('email')?.errors?.['required']) {
-            <small>El email es requerido</small>small>
+            <small>El email es requerido</small>
           }
             @if (formData.get('email')?.errors?.['email']) {
-            <small>Formato de correo invalido</small>small>
+            <small>Formato de correo invalido</small>
           }
         }
       </div>

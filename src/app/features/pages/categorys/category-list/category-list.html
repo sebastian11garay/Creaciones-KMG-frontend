@@ -1,1 +1,25 @@
-<p>category-list works!</p>
+<h2>HTML Table</h2>
+
+<table>
+  <tr>
+    <th>Company</th>
+    <th>Contact</th>
+    <th>Country</th>
+  </tr>
+  <tr>
+
+  @for (category of (categories$ | async); track $index) {
+      <tr>
+         <td>{{category.name}}</td>
+         <td>{{category.description}}</td>
+         <td>
+            <a [routerLink]="['/dashboard/category/edit/', category._id]">Edit</a>
+             <button (click)="OnEdit(category._id)">Edit</button>
+             <button (click)="OnDelete(category._id)">Delete</button>
+         </td>
+      </tr>
+     }
+
+  
+</table>
+

@@ -33,9 +33,9 @@ export class Login {
           console.log('Login successful', data);
         },
 
-        error: (error) => {
-          console.error('There was an error during the login', error);
-        },
+        // error: (error) => {
+        //   console.error('There was an error during the login', error);
+        // },
 
         complete: () => {
           console.log('Login completed');

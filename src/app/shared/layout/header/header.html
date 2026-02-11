@@ -14,7 +14,7 @@
 </ul>
 
 <!--desplegar informacion al usuario logueado-->
-@if(httpAuth.currentUser$ | async: as user){
+@if(httpAuth.currentUsers | async; as user){
     <p>Bienvenido, {{user.name}} ({{user.role}})</p>
     <ul class="menu">
         <li><button (click)="onLogout()">Logout</button></li>

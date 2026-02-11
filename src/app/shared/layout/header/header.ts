@@ -5,16 +5,16 @@ import { AsyncPipe } from '@angular/common';
 
 @Component({
   selector: 'app-header',
-  imports: [RouterLink,AsyncPipe],
+  imports: [RouterLink, AsyncPipe],
   templateUrl: './header.html',
   styleUrl: './header.css',
 })
 export class Header {
   constructor(
-    private httpAauth: HttpAuth
-  ) {}
+    protected httpAuth: HttpAuth
+  ) { }
 
   onLogout() {
-    this.httpAauth.logout();
+    this.httpAuth.logout();
   }
 }

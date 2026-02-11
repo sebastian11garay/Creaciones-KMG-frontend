@@ -1,0 +1,153 @@
+/* Variable local para la fuente cursiva si no existe globalmente */
+@import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;600&display=swap');
+
+:host {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+    font-family: 'Quicksand', sans-serif;
+}
+
+.Register {
+    background: rgba(255, 255, 255, 0.9);
+    padding: 3rem;
+    border-radius: 30px;
+    box-shadow: 0 10px 25px rgba(255, 182, 193, 0.3);
+    /* Sombra rosa suave */
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+    border: 2px solid #fff;
+    /* Para centrar el contenedor si es necesario */
+    margin: 2rem auto;
+}
+
+h1 {
+    color: #e090ad;
+    /* Rosa oscuro */
+    font-family: 'Pacifico', cursive;
+    font-size: 2.5rem;
+    margin-bottom: 2rem;
+    font-weight: normal;
+}
+
+/* Estructura del formulario */
+form {
+    display: flex;
+    flex-direction: column;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    margin-bottom: 1.5rem;
+}
+
+/* Caso especial para el div del email que no tenía clase en el HTML original 
+   (se corregirá en el HTML, pero por seguridad lo estilizamos genéricamente si es un div dentro del form) */
+form>div:not(.field):not(.buttons) {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    margin-bottom: 1.5rem;
+}
+
+label {
+    color: #9c89a3;
+    /* Lila grisáceo */
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    margin-left: 0.5rem;
+    font-size: 0.95rem;
+}
+
+input {
+    background: #fdf2f5;
+    /* Fondo rosa muy pálido */
+    border: 2px solid transparent;
+    border-radius: 50px;
+    /* Bordes totalmente redondos (Pill shape) */
+    padding: 12px 20px;
+    font-size: 1rem;
+    color: #7a6c80;
+    transition: all 0.3s ease;
+    font-family: 'Quicksand', sans-serif;
+    outline: none;
+}
+
+input:focus {
+    background: white;
+    border-color: #f8bbd0;
+    /* Borde rosa al encender */
+    box-shadow: 0 0 0 4px rgba(248, 187, 208, 0.2);
+}
+
+/* Mensajes de error */
+small {
+    color: #e57373;
+    /* Rojo pastel suave */
+    font-size: 0.85rem;
+    margin-top: 0.5rem;
+    margin-left: 1rem;
+    font-weight: 600;
+    display: block;
+}
+
+/* Botones */
+.buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+button {
+    border: none;
+    padding: 14px;
+    border-radius: 50px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    font-family: 'Quicksand', sans-serif;
+}
+
+button[type="submit"] {
+    background: linear-gradient(45deg, #f8bbd0, #f48fb1);
+    /* Gradiente rosa */
+    color: white;
+    box-shadow: 0 4px 15px rgba(244, 143, 177, 0.4);
+}
+
+button[type="submit"]:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(244, 143, 177, 0.6);
+}
+
+button[type="submit"]:disabled {
+    background: #e0e0e0;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+.button-secundary {
+    background: transparent;
+    border: 2px solid #f8bbd0;
+    color: #ec407a;
+}
+
+.button-secundary:hover {
+    background: #fff0f5;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .Register {
+        padding: 2rem;
+        width: 90%;
+    }
+}

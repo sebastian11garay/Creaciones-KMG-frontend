@@ -15,15 +15,13 @@ export const routes: Routes = [
     { path: 'home', component: Home },
     { path: 'login', component: Login },
     { path: 'register', component: Register },
-    { path: '4041', component: Error },
     { path: '404', component: Error },
-    { path: 'product-list', component: ProducList },
-    { path: 'product-edit-form', component: ProducEditForm },
-    { path: 'product-new-form', component: ProducNewForm },
+    { path: 'dashboard/products', component: ProducList },
+    { path: 'dashboard/product/new', component: ProducNewForm },
+    { path: 'dashboard/product/edit', component: ProducEditForm },
     { path: 'dashboard/users', component: UserList },
     { path: 'dashboard/user/new', component: UserNewForm },
     { path: 'dashboard/user/edit/:id', component: UserEditForm },
     { path: '', redirectTo: 'home', pathMatch: 'full' },
     { path: '**', redirectTo: '404', pathMatch: 'full' }
-
 ];
