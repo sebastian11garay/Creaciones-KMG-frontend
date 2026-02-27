@@ -1,0 +1,121 @@
+<header class="header">
+    <section class="section-header">
+        <div class="container-fluid">
+            <div class="container-navegador">
+                <div class="top-bar">
+                    <div><a href="#">Privacy</a> | <a href="#">Terms Of Use</a></div>
+                    
+                    @if (httpAuth.currentUsers | async; as user) {
+                        <div class="user-auth-info">
+                            <span>Hola, {{ user.name }}</span>
+                            <button (click)="onLogout()" class="logout-btn">Salir</button>
+                        </div>
+                    } @else {
+                        <div>
+                            <a routerLink="/login">Ingresar</a> | 
+                            <a routerLink="/register">Registrarse</a>
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <!-- Navbar principal -->
+            <div class="nav-bar">
+                <div class="nav-bar-logo">
+                    <a routerLink="/home">
+                        <img class="logo" src="/images/Logo.png" alt="logo" />
+                    </a>
+                </div>
+
+                <div class="search-box">
+                    <input type="text" placeholder="Search Keyword, Product or category" />
+                    <button>Search</button>
+                </div>
+                
+                <div class="right-section">
+                    <div class="info-box">
+                        <div>For support<br /><span>000 - 123 - 456789</span></div>
+                    </div>
+
+                    <div class="info-box">
+                        <div>Subtotal<br /><span>Rs. 0.00</span></div>
+                    </div>
+                    
+                    <div class="header-icons">
+                        <div class="cart-icon">
+                            <i class="fas fa-shopping-bag"></i>
+                            <span class="badge">0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Menú Móvil -->
+            <div class="mobile-navbar" id="navbar-movile" [class.mostrar]="isMenuOpen()">
+                <ul class="center-navigation">
+                    <li><a routerLink="/home" routerLinkActive="active" (click)="closeMenu()"> Home </a></li>
+                    @for (category of categories(); track category.id) {
+                        <li><a [routerLink]="['/category', category.id]" (click)="closeMenu()"> {{ category.name }} </a></li>
+                    }
+                    
+                    @if (httpAuth.currentUsers | async; as user) {
+                        <li class="admin-divider">Administración</li>
+                        <li><a routerLink="/dashboard/users" (click)="closeMenu()">Usuarios</a></li>
+                        <li><a routerLink="/dashboard/category" (click)="closeMenu()">Categorías</a></li>
+                        <li><a routerLink="/dashboard/products" (click)="closeMenu()">Productos</a></li>
+                    }
+                </ul>
+                
+                <div class="mobile-auth-footer">
+                     @if (httpAuth.currentUsers | async; as user) {
+                        <button (click)="onLogout(); closeMenu()" class="mobile-logout">Cerrar Sesión</button>
+                    } @else {
+                        <a routerLink="/login" (click)="closeMenu()">Ingresar</a>
+                    }
+                </div>
+            </div>
+
+            <div class="mobile-navbar-close" id="close-navbar" [class.ocultar]="isMenuOpen()" (click)="closeMenu()">
+            </div>
+
+            <!-- Navigation Bar -->
+            <nav class="main-navbar">
+                <div class="navbar-left">
+                    <div class="category-dropdown" id="bouton-movile" (click)="toggleMenu()">
+                        <span class="icon">☰</span>
+                        <span class="text">all categories</span>
+                        <span class="arrow">▾</span>
+                    </div>
+                </div>
+
+                <ul class="center-navigation">
+                    <li><a routerLink="/home" routerLinkActive="active"> Home </a></li>
+                    <li class="dropdown-link">
+                        <a href="#"> Shop <span class="arrow"></span></a>
+                    </li>
+                    @for (category of categories(); track category.id) {
+                        <li><a [routerLink]="['/category', category.id]">{{ category.name }}</a></li>
+                    }
+                    
+                    @if (httpAuth.currentUsers | async; as user) {
+                        <li class="dropdown-link admin-menu">
+                            <a href="javascript:void(0)">Gestión <span class="arrow"></span></a>
+                            <ul class="admin-dropdown">
+                                <li><a routerLink="/dashboard/users">Usuarios</a></li>
+                                <li><a routerLink="/dashboard/category">Categorías</a></li>
+                                <li><a routerLink="/dashboard/products">Productos</a></li>
+                            </ul>
+                        </li>
+                    }
+                </ul>
+
+                <div class="navbar-right">
+                    <span class="discount-promo">
+                        <span class="icon">⚙️</span>
+                        Save 30% Off Your First Order.
+                    </span>
+                </div>
+            </nav>
+        </div>
+    </section>
+</header>

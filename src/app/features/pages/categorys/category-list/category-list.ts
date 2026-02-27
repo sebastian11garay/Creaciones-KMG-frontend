@@ -1,76 +1,45 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { BehaviorSubject, catchError, map, Observable, switchMap, tap } from 'rxjs';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { BehaviorSubject, map, switchMap } from 'rxjs';
 import { HttpCategory } from '../../../../core/services/http-category';
-import { AsyncPipe } from '@angular/common';
 import { Router, RouterLink } from "@angular/router";
+import { toSignal } from '@angular/core/rxjs-interop';
 
 @Component({
   selector: 'app-category-list',
-  imports: [AsyncPipe, RouterLink],
+  imports: [RouterLink],
   templateUrl: './category-list.html',
   styleUrl: './category-list.css',
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class CategoryList {
-  //CREAMOS UN ATRIBUTO DE TIPO OBSERVAVLE DE FORMA MANUAL
-  public categories$: Observable<any[]> = new Observable<any[]>();
+  private httpCategory = inject(HttpCategory);
+  private router = inject(Router);
 
-  //DEFINE UN TRIGGER (DISPARADDOR PARA DATOS ACTUALIZADOS)
-  private refresTriggers$ = new BehaviorSubject(undefined)
+  private refreshTrigger$ = new BehaviorSubject<void>(undefined);
 
-  constructor(
-    private httpCategory: HttpCategory,
-    private router: Router
+  public categories = toSignal(
+    this.refreshTrigger$.pipe(
+      switchMap(() => this.httpCategory.getAllCategories()),
+      map((data: any) => Array.isArray(data) ? data : (data.categories || data.data || []))
+    ),
+    { initialValue: [] as any[] }
+  );
 
-  ) { }
+  onDelete(id: string) {
+    if (confirm('¿Estás seguro de que deseas eliminar esta categoría?')) {
+      this.httpCategory.deleteCategoryById(id).subscribe({
+        next: () => this.refreshTrigger$.next(),
+        error: (error: any) => console.error(error)
+      });
+    }
+  }
 
-
-  //USAMOS EL HOOL DEL CLICLO DE VIDA QUE AVISA QUE SE ESTA INICIALIZANDO EL COMPONENTE
-  ngOnInit() {
-
-    this.categories$ = this.refresTriggers$.pipe(
-      switchMap(() => this.httpCategory.getCategories()),
-      tap(data => console.info(data))
-    );
-
-
-    //     map (data => {
-    //       return data.data;
-    //     }),
-    //     catchError (err => {
-    //       return of ([])
-    //     })
-
-    // )};
+  onEdit(id: string) {
+    this.router.navigateByUrl('/dashboard/category/edit/' + id);
   }
 
   loadData() {
-    this.refresTriggers$.next(undefined);
-  }
-
-  OnDelete(id: string) {
-    console.info(`Elimina la categoria${id}`);
-
-    this.httpCategory.deleteCategoryBiId(id).subscribe({
-      next: data => {
-        console.log(data);
-        this.loadData();
-      },
-      error: error => {
-        console.error(error);
-      }
-    });
-
-  }
-
-  OnEdit(id: string) {
-
-    console.info(`Edita la categoria${id}`);
-    this.router.navigateByUrl('/dashboard/category/edit/' + id);
-    // this.router.navigateByUrl( `/dasboard/category/edit/${ id }` );
-    // this.router.navigate([ '/dasboard/category/edit/', id ]);
-    // this.router.navigate([ '/dasboard','category', 'edit', id ]);
-
+    this.refreshTrigger$.next();
   }
 }
 

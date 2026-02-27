@@ -1,48 +1,76 @@
-<form 
-[formGroup]="formData" 
-(ngSubmit) = "onSubmit()">
-
-    <h1>Register User</h1>
-    <div class="field">
-        <label for="Name">Name</label>
-        <input type="text" id="name"  formControlName ="name" required/>
+<div class="form-page">
+  <div class="form-card glass">
+    <div class="form-card-header">
+      <h1 class="form-title">Nuevo Usuario</h1>
+      <p class="form-subtitle">Completa los datos para registrar un nuevo usuario</p>
     </div>
 
-        <div class="field">
-            <label for="User Name">User name</label>
-            <input type="user name" id="user name" formControlName = "username">
+    @if (successMessage) {
+      <div class="alert alert-success" role="alert">✅ {{ successMessage }}</div>
+    }
+    @if (errorMessage) {
+      <div class="alert alert-error" role="alert">❌ {{ errorMessage }}</div>
+    }
+
+    <form [formGroup]="formData" (ngSubmit)="onSubmit()" class="user-form" novalidate>
+      <div class="form-grid">
+
+        <div class="form-group">
+          <label for="name">Nombre Completo</label>
+          <input id="name" type="text" formControlName="name" placeholder="Ej. María García"
+            [class.is-invalid]="nameInvalid">
+          @if (nameInvalid) {
+            <span class="error-msg">El nombre es requerido</span>
+          }
         </div>
 
-        <div class="field">
-            <label for="password">password</label>
-            <input type="password" id="password" formControlName ="password">
+        <div class="form-group">
+          <label for="username">Nombre de Usuario</label>
+          <input id="username" type="text" formControlName="username" placeholder="Ej. mariagarcia"
+            [class.is-invalid]="usernameInvalid">
+          @if (usernameInvalid) {
+            <span class="error-msg">El nombre de usuario es requerido</span>
+          }
         </div>
 
-        <div class="field">
-            <label for="email">email</label>
-            <input type="email" id="email" formControlName ="email">
+        <div class="form-group">
+          <label for="email">Correo Electrónico</label>
+          <input id="email" type="email" formControlName="email" placeholder="email@correo.com"
+            [class.is-invalid]="emailInvalid">
+          @if (emailInvalid) {
+            <span class="error-msg">Ingresa un correo electrónico válido</span>
+          }
         </div>
 
-        <div class="field">
-            <label for="rol">rol</label>
-            <select formControlName ="role" id="role"  >
-                <option value="admin">Admin</option>
-                <option value="colaborator">Colaborator</option>
-                <option value="registered">Registered</option>
-            </select>
+        <div class="form-group">
+          <label for="password">Contraseña</label>
+          <input id="password" type="password" formControlName="password" placeholder="Mínimo 6 caracteres"
+            [class.is-invalid]="passwordInvalid">
+          @if (passwordInvalid) {
+            <span class="error-msg">La contraseña debe tener al menos 6 caracteres</span>
+          }
         </div>
 
-        <div class="field">
-            <label for="status">Status</label>
-
-            <input type="radio" id="active" formControlName ="isActive" [value]= "true">
-            <label for="active">Active</label>
-            <input type="radio" id="inactive" formControlName ="isActive" [value]= "false">
-            <label for="inactive">Inactive</label>
+        <div class="form-group">
+          <label for="role">Rol</label>
+          <select id="role" formControlName="role">
+            <option value="admin">Administrador</option>
+            <option value="registered">Registrado</option>
+            <option value="colaborator">Colaborador</option>
+          </select>
         </div>
 
-        <div class="field">
-            <button type="submit">Register</button>
-            <button type="reset">Clear</button>
+        <div class="form-group checkbox-group">
+          <input id="isActive" type="checkbox" formControlName="isActive">
+          <label for="isActive">Usuario Activo</label>
         </div>
-</form>
+
+      </div>
+
+      <div class="form-actions">
+        <button type="button" class="btn btn-secondary" (click)="onCancel()">Cancelar</button>
+        <button type="submit" class="btn btn-primary" [disabled]="formData.invalid">Crear Usuario</button>
+      </div>
+    </form>
+  </div>
+</div>

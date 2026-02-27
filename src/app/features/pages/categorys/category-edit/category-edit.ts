@@ -1,6 +1,6 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { HttpCategory } from '../../../../core/services/http-category';
 
@@ -55,14 +55,14 @@ export class CategoryEdit implements OnInit, OnDestroy {
   onSubmit() {
     if (this.formdata.valid && this.categoryId) {
       console.log('Enviando datos:', this.formdata.value);
-      this.updateSub = this.httpCategory.UpDateCategoryById(
+      this.updateSub = this.httpCategory.updateCategoryById(
         this.categoryId,
         this.formdata.value
       ).subscribe({
         next: (data) => {
           console.log('Categoría actualizada:', data);
           this.formdata.reset();
-          this.router.navigateByUrl('/dashboard/categories');
+          this.router.navigateByUrl('/dashboard/category');
         },
         error: (err) => {
           console.error('Error actualizando categoría:', err);

@@ -1,25 +1,47 @@
-<h2>HTML Table</h2>
+<div class="category-list-container">
+  <div class="header-section">
+    <div>
+      <h1 class="title">Gestión de Categorías</h1>
+      <p class="subtitle">Organiza los productos de Creaciones KMG</p>
+    </div>
+    <a routerLink="/dashboard/category/new" class="btn-new">
+      + Nueva Categoría
+    </a>
+  </div>
 
-<table>
-  <tr>
-    <th>Company</th>
-    <th>Contact</th>
-    <th>Country</th>
-  </tr>
-  <tr>
-
-  @for (category of (categories$ | async); track $index) {
-      <tr>
-         <td>{{category.name}}</td>
-         <td>{{category.description}}</td>
-         <td>
-            <a [routerLink]="['/dashboard/category/edit/', category._id]">Edit</a>
-             <button (click)="OnEdit(category._id)">Edit</button>
-             <button (click)="OnDelete(category._id)">Delete</button>
-         </td>
-      </tr>
-     }
-
-  
-</table>
-
+  <div class="main-content">
+    <section class="glass">
+      <div class="table-wrapper">
+        <table class="user-table">
+          <thead>
+            <tr>
+              <th>Nombre</th>
+              <th>Descripción</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (category of categories(); track category._id) {
+            <tr>
+              <td class="td-name">{{ category.name }}</td>
+              <td>{{ category.description }}</td>
+              <td class="actions">
+                <button (click)="onEdit(category._id)" class="btn-action btn-edit" title="Editar">
+                  <span>✎</span>
+                </button>
+                <button (click)="onDelete(category._id)" class="btn-action btn-delete" title="Eliminar">
+                  <span>🗑</span>
+                </button>
+              </td>
+            </tr>
+            } @empty {
+            <tr>
+              <td colspan="3" class="empty-state">No hay categorías registradas.</td>
+            </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</div>

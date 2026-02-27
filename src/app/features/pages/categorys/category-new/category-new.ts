@@ -34,7 +34,7 @@ export class CategoryNew implements OnDestroy {
   OnSubmit() {
     if (this.formdata.valid) {
       console.log(this.formdata.value);
-      this.registerSuscribed = this.httpCategory.createCategories(this.formdata.value).subscribe({
+      this.registerSuscribed = this.httpCategory.createCategory(this.formdata.value).subscribe({
         next: (data) => {
           console.log('Categoría creada:', data);
           this.formdata.reset();

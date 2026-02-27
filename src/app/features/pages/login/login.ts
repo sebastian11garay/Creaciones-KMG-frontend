@@ -30,26 +30,26 @@ export class Login {
 
       this.httpAuth.login(this.formData.value).subscribe({
         next: data => {
-          console.log('Login successful', data);
+          console.log('Inicio de sesión exitoso', data);
         },
 
-        // error: (error) => {
-        //   console.error('There was an error during the login', error);
-        // },
+        error: (error) => {
+          console.error('Error al iniciar sesión:', error.message);
+        },
 
         complete: () => {
-          console.log('Login completed');
+          console.log('Proceso de inicio de sesión completado');
         }
       })
 
 
     } else {
-      console.log("Form is invalid");
+      console.log('Formulario inválido');
       this.formData.markAllAsTouched();
     }
   }
 
-  onReset(){
+  onReset() {
     this.formData.reset();
     this.formData.markAllAsTouched();
   }

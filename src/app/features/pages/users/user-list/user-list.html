@@ -1,1 +1,64 @@
-<p>user-list works!</p>
+<div class="user-list-container">
+  <div class="header-section">
+    <div>
+      <h1 class="title">Gestión de Usuarios</h1>
+      <p class="subtitle">Administra los usuarios de Creaciones KMG</p>
+    </div>
+    <a routerLink="/dashboard/user/new" class="btn-new">
+      + Nuevo Usuario
+    </a>
+  </div>
+
+  <div class="main-content">
+    <section class="list-container glass">
+      <div class="card-header">
+        <h2 class="card-title">Lista de Usuarios</h2>
+      </div>
+      <div class="table-wrapper">
+        <table class="user-table">
+          <thead>
+            <tr>
+              <th>Nombre</th>
+              <th>Usuario</th>
+              <th>Email</th>
+              <th>Rol</th>
+              <th>Estado</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (user of users(); track user._id) {
+            <tr>
+              <td class="td-name">{{ user.name }}</td>
+              <td><span class="badge badge-username">@{{ user.username }}</span></td>
+              <td>{{ user.email }}</td>
+              <td><span class="badge badge-role">{{ user.role | titlecase }}</span></td>
+              <td>
+                <span class="status-indicator" [class.active]="user.isActive">
+                  {{ user.isActive ? 'Activo' : 'Inactivo' }}
+                </span>
+              </td>
+              <td class="actions">
+                <a [routerLink]="['/dashboard/user/edit', user._id]" class="btn-action btn-edit" title="Editar">
+                  <span>✎</span>
+                </a>
+                <button (click)="deleteUser(user._id)" class="btn-action btn-delete" title="Eliminar">
+                  <span>🗑</span>
+                </button>
+              </td>
+            </tr>
+            } @empty {
+            <tr class="empty-state">
+              <td colspan="6">
+                <div class="empty-message">
+                  <p>No se encontraron usuarios registrados.</p>
+                </div>
+              </td>
+            </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</div>

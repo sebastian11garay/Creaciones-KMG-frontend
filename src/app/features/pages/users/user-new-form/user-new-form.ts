@@ -1,6 +1,6 @@
-import { Component } from '@angular/core';
-import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
-import { email, form } from '@angular/forms/signals';
+import { Component, inject } from '@angular/core';
+import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { Router } from '@angular/router';
 import { HttpUsers } from '../../../../core/services/http-users';
 
 @Component({
@@ -10,33 +10,52 @@ import { HttpUsers } from '../../../../core/services/http-users';
   styleUrl: './user-new-form.css',
 })
 export class UserNewForm {
-  formData! : FormGroup;
+  private httpUsers = inject(HttpUsers);
+  private router = inject(Router);
 
-  constructor(private fulanito: HttpUsers) {
-    this.formData = new FormGroup ({
-      name: new FormControl(''),
-      username: new FormControl(''),
-      email: new FormControl(''),
-      password: new FormControl(''),
-      role: new FormControl('registered'),
-      isActive: new FormControl('')
-    });
-  }
+  public errorMessage = '';
+  public successMessage = '';
 
-  onSubmit(){
-    console.log(this.formData.value);
-    this.fulanito.createUser(this.formData.value). subscribe({
+  public formData = new FormGroup({
+    name: new FormControl('', [Validators.required]),
+    username: new FormControl('', [Validators.required]),
+    email: new FormControl('', [Validators.required, Validators.email]),
+    password: new FormControl('', [Validators.required, Validators.minLength(6)]),
+    role: new FormControl('registered', [Validators.required]),
+    isActive: new FormControl(true),
+  });
+
+  onSubmit() {
+    if (this.formData.invalid) {
+      this.formData.markAllAsTouched();
+      return;
+    }
+
+    this.errorMessage = '';
+    this.successMessage = '';
+
+    this.httpUsers.createUser(this.formData.value).subscribe({
       next: (data) => {
-      console.log(data);
+        if (data.msg) {
+          this.errorMessage = data.msg;
+          return;
+        }
+        this.successMessage = 'Usuario creado exitosamente';
+        setTimeout(() => this.router.navigate(['/dashboard/users']), 1500);
       },
-
-      error: () => {
-        console.error();
-      },
-
-      complete: () => {
-        console.log('Limpie los campos del formulario');
+      error: (err) => {
+        console.error('Error al crear usuario:', err);
+        this.errorMessage = 'No se pudo crear el usuario. Intenta de nuevo.';
       }
     });
   }
+
+  onCancel() {
+    this.router.navigate(['/dashboard/users']);
+  }
+
+  get nameInvalid() { return this.formData.get('name')?.invalid && this.formData.get('name')?.touched; }
+  get usernameInvalid() { return this.formData.get('username')?.invalid && this.formData.get('username')?.touched; }
+  get emailInvalid() { return this.formData.get('email')?.invalid && this.formData.get('email')?.touched; }
+  get passwordInvalid() { return this.formData.get('password')?.invalid && this.formData.get('password')?.touched; }
 }
